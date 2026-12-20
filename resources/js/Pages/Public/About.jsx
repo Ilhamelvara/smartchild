@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { Eye, Flag, Heart, ShieldCheck, ArrowRight } from 'lucide-react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Button } from '@/Components/ui/Button';
+import { ScrollReveal } from '@/Components/ui/ScrollReveal';
 
 export default function About({ teachersCount = 5, programsCount = 3 }) {
     const { site } = usePage().props;
@@ -13,7 +14,7 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
             <section className="py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                        <div className="lg:col-span-6 space-y-5">
+                        <ScrollReveal variant="fade-up" immediate className="lg:col-span-6 space-y-5">
                             <span className="text-xs font-bold uppercase tracking-wider text-[#00A8A2]">
                                 Tentang Kami
                             </span>
@@ -41,9 +42,9 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
                                     <div className="text-[11px] text-[#777481]">Maks. per Sesi</div>
                                 </div>
                             </div>
-                        </div>
+                        </ScrollReveal>
 
-                        <div className="lg:col-span-6">
+                        <ScrollReveal variant="zoom-in" immediate delay={150} className="lg:col-span-6">
                             <div className="rounded-[28px] overflow-hidden bg-[#F1EAF9] p-3 shadow-card">
                                 <img
                                     src="/images/about-illustration.jpg"
@@ -51,11 +52,11 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
                                     className="w-full h-auto rounded-[22px] object-cover aspect-[4/3]"
                                 />
                             </div>
-                        </div>
+                        </ScrollReveal>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-[#E6F6F5] rounded-3xl p-7 border border-[#00A8A2]/15">
+                        <ScrollReveal variant="fade-right" className="bg-[#E6F6F5] rounded-3xl p-7 border border-[#00A8A2]/15">
                             <div className="flex items-center gap-2 font-display font-extrabold text-lg text-[#007B77] mb-2">
                                 <Eye className="h-5 w-5" />
                                 Visi Smart Child
@@ -63,8 +64,8 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
                             <p className="text-sm text-[#435655] leading-relaxed">
                                 Menumbuhkan generasi anak Indonesia yang percaya diri, gemar belajar, kreatif, dan berkarakter positif sejak usia dini melalui pendampingan penuh kasih.
                             </p>
-                        </div>
-                        <div className="bg-[#FEF1E4] rounded-3xl p-7 border border-[#F28C28]/15">
+                        </ScrollReveal>
+                        <ScrollReveal variant="fade-left" delay={120} className="bg-[#FEF1E4] rounded-3xl p-7 border border-[#F28C28]/15">
                             <div className="flex items-center gap-2 font-display font-extrabold text-lg text-[#B85E08] mb-2">
                                 <Flag className="h-5 w-5" />
                                 Misi Smart Child
@@ -79,17 +80,17 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
                                     Menjaga komunikasi transparan antara pengajar dan orang tua melalui portal belajar.
                                 </li>
                             </ul>
-                        </div>
+                        </ScrollReveal>
                     </div>
 
-                    <div className="text-center">
+                    <ScrollReveal variant="fade-up" className="text-center">
                         <Link href={route('enroll')}>
                             <Button size="lg" className="rounded-xl px-8">
                                 Daftarkan Buah Hati Sekarang
                                 <ArrowRight className="h-4 w-4" />
                             </Button>
                         </Link>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </section>
         </PublicLayout>

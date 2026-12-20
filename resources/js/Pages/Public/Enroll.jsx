@@ -4,6 +4,7 @@ import { Send, ShieldCheck, CheckCircle2, Clock, Users, AlertCircle } from 'luci
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Button } from '@/Components/ui/Button';
 import { FieldError, Input, Label, Select, Textarea } from '@/Components/ui/FormControls';
+import { ScrollReveal } from '@/Components/ui/ScrollReveal';
 import { DAY_NAMES, formatDate } from '@/lib/formatters';
 
 const SLOT_BADGE = {
@@ -107,7 +108,7 @@ export default function Enroll({
 
             <section className="py-12 lg:py-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center max-w-2xl mx-auto mb-10">
+                    <ScrollReveal variant="fade-up" immediate className="text-center max-w-2xl mx-auto mb-10">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#00A8A2]">
                             Formulir Pendaftaran
                         </span>
@@ -117,7 +118,7 @@ export default function Enroll({
                         <p className="mt-2.5 text-sm text-[#6e6a7a]">
                             Sesi belajar berlangsung <strong>60 menit</strong> (maks. 5 siswa/sesi). Pendaftaran awal berstatus <strong>PENDING</strong> dan dikonfirmasi admin sebelum kursi terkunci permanen.
                         </p>
-                    </div>
+                    </ScrollReveal>
 
                     {wasSuccessful && (
                         <div className="mb-6 rounded-3xl bg-[#E6F6EC] border border-[#25A65A]/30 p-6 flex items-start gap-4">
@@ -135,10 +136,11 @@ export default function Enroll({
                         </div>
                     )}
 
-                    <form
-                        onSubmit={handleSubmit}
-                        className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft space-y-7"
-                    >
+                    <ScrollReveal variant="fade-up" immediate delay={120}>
+                        <form
+                            onSubmit={handleSubmit}
+                            className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft space-y-7"
+                        >
                         {/* 1. Data Siswa & Program */}
                         <div>
                             <h2 className="font-display font-extrabold text-lg text-[#292638] pb-3 border-b border-[#f0ecf6]">
@@ -364,7 +366,8 @@ export default function Enroll({
                                 {processing ? 'Mengirim...' : 'Kirim Pendaftaran (Pending)'}
                             </Button>
                         </div>
-                    </form>
+                        </form>
+                    </ScrollReveal>
                 </div>
             </section>
         </PublicLayout>

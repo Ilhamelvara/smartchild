@@ -26,7 +26,7 @@ class SessionSchedulingSeeder extends Seeder
         );
         SiteSetting::updateOrCreate(
             ['key' => 'operational_days'],
-            ['value' => json_encode([1, 2, 3, 4, 5, 6]), 'group' => 'schedule', 'label' => 'Hari Operasional (1=Senin..7=Minggu)']
+            ['value' => json_encode([1, 2, 3, 4, 5]), 'group' => 'schedule', 'label' => 'Hari Operasional (1=Senin..7=Minggu)']
         );
 
         // Update programs capacity to 5
@@ -152,14 +152,14 @@ class SessionSchedulingSeeder extends Seeder
 
             $teachersByName[$spec['name']] = $teacher;
 
-            // 3. Seed teacher_availabilities (Mon-Sat active, Sun inactive; Bu Silfi 18:00-20:00)
+            // 3. Seed teacher_availabilities (Mon-Fri active, Sat-Sun inactive; Bu Silfi 18:00-20:00)
             for ($day = 1; $day <= 7; $day++) {
                 TeacherAvailability::updateOrCreate(
                     ['teacher_id' => $teacher->id, 'day_of_week' => $day],
                     [
                         'start_time' => $spec['start'].':00',
                         'end_time' => $spec['end'].':00',
-                        'is_active' => $day <= 6, // Senin–Sabtu aktif, Minggu libur
+                        'is_active' => $day <= 5, // Senin–Jumat aktif, Sabtu–Minggu libur
                     ]
                 );
             }

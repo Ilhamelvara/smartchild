@@ -26,11 +26,11 @@ class SessionSchedulingService
 
     public function getOperationalDays(): array
     {
-        $raw = SiteSetting::getValue('operational_days', '[1,2,3,4,5,6]');
+        $raw = SiteSetting::getValue('operational_days', '[1,2,3,4,5]');
         $decoded = json_decode((string) $raw, true);
 
         if (! is_array($decoded)) {
-            return [1, 2, 3, 4, 5, 6];
+            return [1, 2, 3, 4, 5];
         }
 
         return array_values(array_unique(array_filter(array_map('intval', $decoded), fn ($d) => $d >= 1 && $d <= 7)));

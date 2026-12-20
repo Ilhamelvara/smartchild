@@ -35,10 +35,10 @@ class DatabaseSeeder extends Seeder
             ['key' => 'stat_teachers', 'value' => '5', 'group' => 'stats', 'label' => 'Jumlah Pengajar'],
             ['key' => 'stat_max_students', 'value' => '8', 'group' => 'stats', 'label' => 'Maksimal Siswa per Kelas'],
             ['key' => 'stat_confirmed', 'value' => 'false', 'group' => 'stats', 'label' => 'Statistik Telah Dikonfirmasi Admin'],
-            ['key' => 'contact_address', 'value' => '[Alamat Lengkap Smart Child — Perlu Dikonfirmasi Admin]', 'group' => 'contact', 'label' => 'Alamat Lembaga'],
-            ['key' => 'contact_hours', 'value' => '[Senin – Sabtu, 08.00 – 17.00 WIB — Konfirmasi Admin]', 'group' => 'contact', 'label' => 'Jam Operasional'],
-            ['key' => 'contact_whatsapp', 'value' => '6281200000000', 'group' => 'contact', 'label' => 'Nomor WhatsApp (Format 62...)'],
-            ['key' => 'contact_whatsapp_display', 'value' => '[0812-0000-0000 — Placeholder Admin]', 'group' => 'contact', 'label' => 'Tampilan Nomor WhatsApp'],
+            ['key' => 'contact_address', 'value' => 'Jl. Mindugading No.38, RT.3/RW.1, Mindu, Mindugading, Kec. Tarik, Kabupaten Sidoarjo, Jawa Timur 61265', 'group' => 'contact', 'label' => 'Alamat Lembaga'],
+            ['key' => 'contact_hours', 'value' => 'Senin - Jumat, 16.00 – 20.00 WIB', 'group' => 'contact', 'label' => 'Jam Operasional'],
+            ['key' => 'contact_whatsapp', 'value' => '6285645336851', 'group' => 'contact', 'label' => 'Nomor WhatsApp (Format 62...)'],
+            ['key' => 'contact_whatsapp_display', 'value' => '(+62) 856-4533-6851', 'group' => 'contact', 'label' => 'Tampilan Nomor WhatsApp'],
             ['key' => 'contact_email', 'value' => 'admin@smartchild.local', 'group' => 'contact', 'label' => 'Email Resmi'],
         ];
 

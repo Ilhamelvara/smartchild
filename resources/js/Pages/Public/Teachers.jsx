@@ -3,12 +3,13 @@ import { Award, ArrowRight, Clock, Users, CheckCircle2, XCircle, CalendarDays } 
 import PublicLayout from '@/Layouts/PublicLayout';
 import { TeacherAvatar } from '@/Components/ui/Shared';
 import { Button } from '@/Components/ui/Button';
+import { ScrollReveal } from '@/Components/ui/ScrollReveal';
 import { DAY_NAMES } from '@/lib/formatters';
 
 export default function Teachers({ teachers = [], slotsMeta = [], operationalDays = [], maxCapacity = 5 }) {
     const dayLabel = operationalDays.length > 0
         ? operationalDays.map((d) => DAY_NAMES[d]).join(', ')
-        : 'Senin – Sabtu';
+        : 'Senin – Jumat';
 
     return (
         <PublicLayout>
@@ -17,7 +18,7 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
             <section className="py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
                     {/* Header */}
-                    <div className="text-center max-w-2xl mx-auto">
+                    <ScrollReveal variant="fade-up" immediate className="text-center max-w-2xl mx-auto">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#00A8A2]">
                             Tim Pengajar & Jadwal Sore
                         </span>
@@ -27,10 +28,10 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
                         <p className="mt-2.5 text-sm text-[#6e6a7a] leading-relaxed">
                             Seluruh sesi bimbingan belajar berlangsung pada sore hari selama <strong>60 menit</strong> dengan kapasitas maksimal <strong>{maxCapacity} anak per pengajar</strong>.
                         </p>
-                    </div>
+                    </ScrollReveal>
 
                     {/* Key Session Info Strip */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                    <ScrollReveal variant="fade-up" immediate delay={120} className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
                         <div className="bg-white rounded-2xl border border-[#ece9f2] p-4 shadow-soft flex items-center gap-3.5">
                             <div className="h-11 w-11 rounded-xl bg-[#E6F6F5] text-[#00A8A2] flex items-center justify-center shrink-0">
                                 <Clock className="h-5 w-5" />
@@ -58,10 +59,10 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
                                 <div className="text-[11px] text-[#777481] line-clamp-1">{dayLabel}</div>
                             </div>
                         </div>
-                    </div>
+                    </ScrollReveal>
 
                     {/* Visual Afternoon Schedule Table */}
-                    <div className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft">
+                    <ScrollReveal variant="fade-up" delay={180} className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                             <div>
                                 <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#292638]">
@@ -150,19 +151,24 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
                                 </tbody>
                             </table>
                         </div>
-                    </div>
+                    </ScrollReveal>
 
                     {/* Teacher Profile Cards */}
                     <div>
-                        <h2 className="font-display text-2xl font-extrabold text-[#292638] text-center mb-8">
-                            Profil {teachers.length} Pengajar Smart Child
-                        </h2>
+                        <ScrollReveal variant="fade-up">
+                            <h2 className="font-display text-2xl font-extrabold text-[#292638] text-center mb-8">
+                                Profil {teachers.length} Pengajar Smart Child
+                            </h2>
+                        </ScrollReveal>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {teachers.map((teacher) => (
-                                <div
+                            {teachers.map((teacher, idx) => (
+                                <ScrollReveal
                                     key={teacher.id}
-                                    className="bg-white rounded-3xl border border-[#ece9f2] p-6 shadow-soft text-center flex flex-col justify-between"
+                                    variant="fade-up"
+                                    delay={idx * 90}
+                                    className="h-full"
                                 >
+                                    <div className="h-full bg-white rounded-3xl border border-[#ece9f2] p-6 shadow-soft text-center flex flex-col justify-between hover:-translate-y-1 hover:shadow-card transition-all duration-300">
                                     <div>
                                         <TeacherAvatar teacher={teacher} size="lg" />
                                         <h3 className="mt-4 font-display text-xl font-extrabold text-[#292638]">
@@ -196,19 +202,20 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
                                             </Button>
                                         </Link>
                                     </div>
-                                </div>
+                                    </div>
+                                </ScrollReveal>
                             ))}
                         </div>
                     </div>
 
-                    <div className="text-center">
+                    <ScrollReveal variant="fade-up" className="text-center">
                         <Link href={route('enroll')}>
                             <Button size="lg" className="rounded-xl px-8">
                                 Daftar & Pilih Sesi Sekarang
                                 <ArrowRight className="h-4 w-4" />
                             </Button>
                         </Link>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </section>
         </PublicLayout>

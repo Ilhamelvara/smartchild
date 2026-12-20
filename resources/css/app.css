@@ -29,7 +29,16 @@
         font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    body {
+        overflow-x: clip;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
     }
 }
@@ -40,4 +49,107 @@
 
 .shadow-card {
     box-shadow: 0 12px 32px -12px rgba(96, 52, 155, 0.10), 0 2px 6px rgba(41, 38, 56, 0.03);
+}
+/* =========================================================
+ * Scroll Reveal Animations
+ * ========================================================= */
+.sc-reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-reveal--fade-up {
+    transform: translate3d(0, var(--sc-reveal-distance, 28px), 0);
+}
+
+.sc-reveal--fade-down {
+    transform: translate3d(0, calc(var(--sc-reveal-distance, 28px) * -1), 0);
+}
+
+.sc-reveal--fade-left {
+    transform: translate3d(var(--sc-reveal-distance, 32px), 0, 0);
+}
+
+.sc-reveal--fade-right {
+    transform: translate3d(calc(var(--sc-reveal-distance, 32px) * -1), 0, 0);
+}
+
+.sc-reveal--zoom-in {
+    transform: scale(0.93);
+}
+
+.sc-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle floating accent for hero visual */
+@keyframes sc-float-gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.sc-float-gentle {
+    animation: sc-float-gentle 5s ease-in-out infinite;
+}
+
+/* =========================================================
+ * Infinite Horizontal Testimonial Marquee (Mobile & Desktop)
+ * ========================================================= */
+@keyframes sc-marquee-x {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.sc-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: sc-marquee-x var(--sc-marquee-duration, 32s) linear infinite;
+    will-change: transform;
+}
+
+.sc-marquee-wrapper:hover .sc-marquee-track,
+.sc-marquee-track.is-paused {
+    animation-play-state: paused;
+}
+
+.sc-marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+/* Respect accessibility reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .sc-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .sc-float-gentle {
+        animation: none !important;
+    }
+
+    .sc-marquee-wrapper {
+        overflow-x: auto;
+    }
+
+    .sc-marquee-track {
+        animation: none !important;
+    }
+
+    .sc-marquee-mask {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
 }

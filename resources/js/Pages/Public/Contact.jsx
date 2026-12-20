@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { MapPin, Clock, Phone, Mail, MessageCircle, ArrowRight } from 'lucide-react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Button } from '@/Components/ui/Button';
+import { ScrollReveal } from '@/Components/ui/ScrollReveal';
 
 export default function Contact() {
     const { site } = usePage().props;
@@ -14,7 +15,7 @@ export default function Contact() {
 
             <section className="py-12 lg:py-16">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center max-w-2xl mx-auto mb-12">
+                    <ScrollReveal variant="fade-up" immediate className="text-center max-w-2xl mx-auto mb-12">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#00A8A2]">
                             Hubungi Kami
                         </span>
@@ -24,10 +25,10 @@ export default function Contact() {
                         <p className="mt-2.5 text-sm text-[#6e6a7a]">
                             Silakan hubungi admin Smart Child untuk konsultasi jenjang, jadwal kelas, maupun informasi pendaftaran.
                         </p>
-                    </div>
+                    </ScrollReveal>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white rounded-3xl border border-[#ece9f2] p-7 shadow-soft space-y-5">
+                        <ScrollReveal variant="fade-right" delay={100} className="bg-white rounded-3xl border border-[#ece9f2] p-7 shadow-soft space-y-5">
                             <h2 className="font-display font-extrabold text-xl text-[#292638]">
                                 Informasi Kontak
                             </h2>
@@ -69,9 +70,9 @@ export default function Contact() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </ScrollReveal>
 
-                        <div className="rounded-3xl bg-[#60349B] text-white p-7 shadow-card flex flex-col justify-between">
+                        <ScrollReveal variant="fade-left" delay={180} className="rounded-3xl bg-[#60349B] text-white p-7 shadow-card flex flex-col justify-between">
                             <div>
                                 <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#F4C51C] mb-2">
                                     Respon Cepat Admin
@@ -97,7 +98,7 @@ export default function Contact() {
                                     </Button>
                                 </Link>
                             </div>
-                        </div>
+                        </ScrollReveal>
                     </div>
                 </div>
             </section>

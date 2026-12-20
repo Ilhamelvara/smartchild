@@ -37,7 +37,7 @@ class PublicController extends Controller
             'testimonials' => Testimonial::query()
                 ->where('is_published', true)
                 ->orderBy('sort_order')
-                ->limit(3)
+                ->limit(12)
                 ->get(['id', 'parent_name', 'relation_label', 'quote', 'rating']),
             'slotsMeta' => SessionSchedulingService::SLOTS,
         ]);

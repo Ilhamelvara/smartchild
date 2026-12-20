@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { Menu, X, MapPin, Clock, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Button } from '@/Components/ui/Button';
+import { ScrollProgressBar } from '@/Components/ui/ScrollReveal';
 
 const NAV_LINKS = [
     { label: 'Beranda', routeName: 'home', match: '/' },
@@ -15,6 +16,14 @@ export default function PublicLayout({ children }) {
     const { url, props } = usePage();
     const { site, flash } = props;
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     const isActive = (match) => {
         if (match === '/') return url === '/';
@@ -23,8 +32,15 @@ export default function PublicLayout({ children }) {
 
     return (
         <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#292638]">
+            <ScrollProgressBar />
             {/* Sticky Navbar — 5 Menu Utama + CTA Pendaftaran */}
-            <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#f0ecf6]">
+            <header
+                className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+                    scrolled
+                        ? 'bg-white/95 backdrop-blur-md border-[#e6e0f0] shadow-soft'
+                        : 'bg-white/90 backdrop-blur-md border-[#f0ecf6]'
+                }`}
+            >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
                     <Link href={route('home')} className="flex items-center gap-2.5 shrink-0">
                         <img
@@ -48,11 +64,10 @@ export default function PublicLayout({ children }) {
                             <Link
                                 key={item.routeName}
                                 href={route(item.routeName)}
-                                className={`text-[13px] font-medium transition-colors ${
-                                    isActive(item.match)
-                                        ? 'text-[#00A8A2] font-semibold'
-                                        : 'text-[#524e5e] hover:text-[#60349B]'
-                                }`}
+                                className={`text-[13px] font-medium transition-colors ${isActive(item.match)
+                                    ? 'text-[#00A8A2] font-semibold'
+                                    : 'text-[#524e5e] hover:text-[#60349B]'
+                                    }`}
                             >
                                 {item.label}
                             </Link>
@@ -85,11 +100,10 @@ export default function PublicLayout({ children }) {
                                 key={item.routeName}
                                 href={route(item.routeName)}
                                 onClick={() => setMobileOpen(false)}
-                                className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                                    isActive(item.match)
-                                        ? 'bg-[#E6F6F5] text-[#008C87] font-semibold'
-                                        : 'text-[#292638] hover:bg-[#F1EAF9]/60'
-                                }`}
+                                className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium ${isActive(item.match)
+                                    ? 'bg-[#E6F6F5] text-[#008C87] font-semibold'
+                                    : 'text-[#292638] hover:bg-[#F1EAF9]/60'
+                                    }`}
                             >
                                 {item.label}
                             </Link>

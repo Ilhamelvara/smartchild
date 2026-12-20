@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { CheckCircle2, Clock, Users, CalendarDays, Info } from 'lucide-react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Button } from '@/Components/ui/Button';
+import { ScrollReveal } from '@/Components/ui/ScrollReveal';
 import { LEVEL_STYLES, formatRupiah } from '@/lib/formatters';
 
 export default function Programs({ programs = [] }) {
@@ -11,7 +12,7 @@ export default function Programs({ programs = [] }) {
 
             <section className="py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-2xl mb-10">
+                    <ScrollReveal variant="fade-up" immediate className="max-w-2xl mb-10">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#00A8A2]">
                             Program Belajar
                         </span>
@@ -21,25 +22,27 @@ export default function Programs({ programs = [] }) {
                         <p className="mt-2.5 text-sm text-[#6e6a7a] leading-relaxed">
                             Pilih jenjang pembelajaran yang sesuai dengan usia dan kebutuhan belajar buah hati. Jadwal serta biaya resmi dapat dikonfirmasi langsung bersama admin Smart Child.
                         </p>
-                    </div>
+                    </ScrollReveal>
 
-                    <div className="mb-8 rounded-2xl bg-[#FEF8DC]/70 border border-[#F4C51C]/40 p-4 flex items-start gap-3 text-xs text-[#7a6100]">
+                    <ScrollReveal variant="fade-up" immediate delay={100} className="mb-8 rounded-2xl bg-[#FEF8DC]/70 border border-[#F4C51C]/40 p-4 flex items-start gap-3 text-xs text-[#7a6100]">
                         <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#F28C28]" />
                         <span>
                             Informasi biaya dan jadwal yang berlabel placeholder dapat dikonfirmasi langsung bersama tim admin Smart Child.
                         </span>
-                    </div>
+                    </ScrollReveal>
 
                     <div className="space-y-6">
-                        {programs.map((program) => {
+                        {programs.map((program, idx) => {
                             const lvl = LEVEL_STYLES[program.level] || LEVEL_STYLES.PAUD;
                             const highlights = Array.isArray(program.highlights) ? program.highlights : [];
 
                             return (
-                                <div
+                                <ScrollReveal
                                     key={program.id}
-                                    className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+                                    variant="fade-up"
+                                    delay={idx * 100}
                                 >
+                                    <div className="bg-white rounded-3xl border border-[#ece9f2] p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:shadow-card transition-shadow duration-300">
                                     <div className="lg:col-span-7 space-y-4">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold ${lvl.bg} ${lvl.text}`}>
@@ -120,7 +123,8 @@ export default function Programs({ programs = [] }) {
                                             </Link>
                                         </div>
                                     </div>
-                                </div>
+                                    </div>
+                                </ScrollReveal>
                             );
                         })}
                     </div>
