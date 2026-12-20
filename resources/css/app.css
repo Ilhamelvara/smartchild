@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+    --color-sc-teal: #00A8A2;
+    --color-sc-teal-soft: #E6F6F5;
+    --color-sc-purple: #60349B;
+    --color-sc-purple-soft: #F1EAF9;
+    --color-sc-orange: #F28C28;
+    --color-sc-orange-soft: #FEF1E4;
+    --color-sc-pink: #D91B8B;
+    --color-sc-pink-soft: #FCE8F3;
+    --color-sc-yellow: #F4C51C;
+    --color-sc-yellow-soft: #FEF8DC;
+    --color-sc-green: #25A65A;
+    --color-sc-green-soft: #E6F6EC;
+    --color-sc-bg: #FFFDF8;
+    --color-sc-text: #292638;
+    --color-sc-muted: #777481;
+
+    --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #FFFDF8;
+        color: #292638;
+        font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+.shadow-soft {
+    box-shadow: 0 10px 30px -10px rgba(41, 38, 56, 0.08), 0 4px 10px -4px rgba(41, 38, 56, 0.04);
+}
+
+.shadow-card {
+    box-shadow: 0 12px 32px -12px rgba(96, 52, 155, 0.10), 0 2px 6px rgba(41, 38, 56, 0.03);
+}
