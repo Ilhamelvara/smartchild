@@ -82,7 +82,46 @@ export default function Teachers({ teachers = [], slotsMeta = [], operationalDay
                             </div>
                         </div>
 
-                        <div className="overflow-x-auto">
+                        <div className="sm:hidden space-y-3">
+                            {teachers.map((teacher) => (
+                                <article key={teacher.id} className="rounded-2xl border border-[#ece9f2] bg-[#faf9fc] p-4">
+                                    <div className="flex items-center gap-3">
+                                        <TeacherAvatar teacher={teacher} size="sm" />
+                                        <div className="min-w-0">
+                                            <h3 className="font-display font-extrabold text-sm text-[#292638] break-words">
+                                                {teacher.full_name}
+                                            </h3>
+                                            <p className="text-[11px] font-semibold text-[#00A8A2]">
+                                                {teacher.teaching_hours}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                        {(teacher.slots || []).map((slot) => (
+                                            <div
+                                                key={slot.start}
+                                                className={`min-w-0 rounded-xl border px-3 py-2 ${
+                                                    slot.available
+                                                        ? 'bg-[#E6F6F5] border-[#00A8A2]/25'
+                                                        : 'bg-white border-[#e6e2ee]'
+                                                }`}
+                                            >
+                                                <span className="block text-[11px] font-bold text-[#292638]">
+                                                    {slot.label}
+                                                </span>
+                                                <span className={`block text-[10px] font-semibold ${
+                                                    slot.available ? 'text-[#008C87]' : 'text-[#777481]'
+                                                }`}>
+                                                    {slot.available ? 'Tersedia' : 'Tidak tersedia'}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <div className="hidden sm:block overflow-x-auto overscroll-x-contain">
                             <table className="w-full min-w-[720px] border-separate border-spacing-2 text-xs">
                                 <thead>
                                     <tr>

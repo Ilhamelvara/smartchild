@@ -20,7 +20,7 @@ function TestimonialCard({ item, colorIdx }) {
     const palette = AVATAR_COLORS[colorIdx % AVATAR_COLORS.length];
 
     return (
-        <article className="w-[290px] sm:w-[340px] lg:w-[365px] shrink-0 mr-5 rounded-3xl bg-[#FFFDF8] border border-[#ece9f2] p-6 shadow-soft flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-[#60349B]/20 select-none">
+        <article className="w-[calc(100vw-56px)] max-w-[290px] sm:w-[340px] lg:w-[365px] shrink-0 mr-5 rounded-3xl bg-[#FFFDF8] border border-[#ece9f2] p-5 sm:p-6 shadow-soft flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-[#60349B]/20 select-none">
             <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-0.5">

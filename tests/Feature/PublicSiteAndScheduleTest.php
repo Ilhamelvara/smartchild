@@ -9,6 +9,7 @@ use App\Services\SessionSchedulingService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class PublicSiteAndScheduleTest extends TestCase
@@ -56,6 +57,16 @@ class PublicSiteAndScheduleTest extends TestCase
         $res->assertSee('Bu Silfi');
         $res->assertSee('16.00');
         $res->assertSee('18.00');
+    }
+
+    public function test_enrollment_page_passes_active_teachers_for_selection(): void
+    {
+        $this->get('/pendaftaran')
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Public/Enroll')
+                ->has('teachers', 5)
+                ->where('teachers.0.full_name', 'Bu Deasy')
+            );
     }
 
     public function test_bu_silfi_cannot_be_scheduled_before_18_00(): void

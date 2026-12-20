@@ -53,16 +53,6 @@ class Student extends Model
         return $this->hasMany(Attendance::class);
     }
 
-    public function progressReports(): HasMany
-    {
-        return $this->hasMany(ProgressReport::class);
-    }
-
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class);
-    }
-
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);

@@ -110,21 +110,21 @@ export default function Home({ programs = [], teachers = [], testimonials = [] }
 
                         {/* Configurable Stats */}
                         <ScrollReveal variant="fade-up" immediate delay={360} duration={700}>
-                            <div className="pt-6 border-t border-[#ece9f2] grid grid-cols-3 gap-4 max-w-md">
+                            <div className="pt-6 border-t border-[#ece9f2] grid grid-cols-1 min-[400px]:grid-cols-3 gap-4 max-w-md">
                                 <div>
-                                    <div className="font-display font-black text-2xl text-[#00A8A2]">
+                                    <div className="font-display font-black text-xl sm:text-2xl text-[#00A8A2]">
                                         {site?.stat_levels || '3'} Jenjang
                                     </div>
                                     <div className="text-[11px] text-[#777481] mt-0.5">PAUD, TK & SD</div>
                                 </div>
                                 <div>
-                                    <div className="font-display font-black text-2xl text-[#60349B]">
+                                    <div className="font-display font-black text-xl sm:text-2xl text-[#60349B]">
                                         {site?.stat_teachers || '5'} Pengajar
                                     </div>
                                     <div className="text-[11px] text-[#777481] mt-0.5">Sabar & Ramah</div>
                                 </div>
                                 <div>
-                                    <div className="font-display font-black text-2xl text-[#292638]">
+                                    <div className="font-display font-black text-xl sm:text-2xl text-[#292638]">
                                         Maks. {site?.stat_max_students || '5'}
                                     </div>
                                     <div className="text-[11px] text-[#777481] mt-0.5">Anak per Sesi</div>
@@ -289,7 +289,7 @@ export default function Home({ programs = [], teachers = [], testimonials = [] }
                                         </ul>
                                     </div>
 
-                                    <div className="mt-6 pt-4 border-t border-[#f2eef8] flex items-center justify-between gap-3">
+                                    <div className="mt-6 pt-4 border-t border-[#f2eef8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                         <div>
                                             <span className="block text-[10px] uppercase tracking-wider font-semibold text-[#9a96a6]">
                                                 Biaya
@@ -299,7 +299,7 @@ export default function Home({ programs = [], teachers = [], testimonials = [] }
                                             </span>
                                         </div>
                                         <Link href={route('enroll', { program: program.id })}>
-                                            <Button size="sm" className="rounded-xl">
+                                            <Button size="sm" className="w-full sm:w-auto rounded-xl">
                                                 Daftar Kelas
                                             </Button>
                                         </Link>

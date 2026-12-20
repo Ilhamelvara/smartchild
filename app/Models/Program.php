@@ -49,11 +49,6 @@ class Program extends Model
         return $this->hasMany(Enrollment::class);
     }
 
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class);
-    }
-
     public function learningSessions(): HasMany
     {
         return $this->hasMany(LearningSession::class);

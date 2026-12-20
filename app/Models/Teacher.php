@@ -50,16 +50,6 @@ class Teacher extends Model
         return $this->hasMany(Schedule::class);
     }
 
-    public function progressReports(): HasMany
-    {
-        return $this->hasMany(ProgressReport::class);
-    }
-
-    public function learningMaterials(): HasMany
-    {
-        return $this->hasMany(LearningMaterial::class);
-    }
-
     public function availabilities(): HasMany
     {
         return $this->hasMany(TeacherAvailability::class)->orderBy('day_of_week');

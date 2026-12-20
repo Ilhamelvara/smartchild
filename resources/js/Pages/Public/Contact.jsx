@@ -37,16 +37,16 @@ export default function Contact() {
                                     <div className="h-10 w-10 rounded-xl bg-[#E6F6F5] text-[#00A8A2] flex items-center justify-center shrink-0">
                                         <MapPin className="h-5 w-5" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0">
                                         <div className="font-semibold text-[#292638]">Alamat</div>
-                                        <div className="text-xs text-[#6e6a7a] mt-0.5">{site?.address}</div>
+                                        <div className="text-xs text-[#6e6a7a] mt-0.5 break-words">{site?.address}</div>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-3.5">
                                     <div className="h-10 w-10 rounded-xl bg-[#FEF8DC] text-[#A58200] flex items-center justify-center shrink-0">
                                         <Clock className="h-5 w-5" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0">
                                         <div className="font-semibold text-[#292638]">Jam Operasional</div>
                                         <div className="text-xs text-[#6e6a7a] mt-0.5">{site?.hours}</div>
                                     </div>
@@ -55,7 +55,7 @@ export default function Contact() {
                                     <div className="h-10 w-10 rounded-xl bg-[#FEF1E4] text-[#F28C28] flex items-center justify-center shrink-0">
                                         <Phone className="h-5 w-5" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0">
                                         <div className="font-semibold text-[#292638]">WhatsApp</div>
                                         <div className="text-xs text-[#6e6a7a] mt-0.5">{site?.whatsapp_display}</div>
                                     </div>
@@ -64,9 +64,9 @@ export default function Contact() {
                                     <div className="h-10 w-10 rounded-xl bg-[#F1EAF9] text-[#60349B] flex items-center justify-center shrink-0">
                                         <Mail className="h-5 w-5" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0">
                                         <div className="font-semibold text-[#292638]">Email</div>
-                                        <div className="text-xs text-[#6e6a7a] mt-0.5">{site?.email}</div>
+                                        <div className="text-xs text-[#6e6a7a] mt-0.5 break-all">{site?.email}</div>
                                     </div>
                                 </div>
                             </div>

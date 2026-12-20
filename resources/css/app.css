@@ -50,6 +50,7 @@
 .shadow-card {
     box-shadow: 0 12px 32px -12px rgba(96, 52, 155, 0.10), 0 2px 6px rgba(41, 38, 56, 0.03);
 }
+
 /* =========================================================
  * Scroll Reveal Animations
  * ========================================================= */
@@ -87,9 +88,12 @@
 
 /* Subtle floating accent for hero visual */
 @keyframes sc-float-gentle {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-6px);
     }
@@ -106,6 +110,7 @@
     0% {
         transform: translate3d(0, 0, 0);
     }
+
     100% {
         transform: translate3d(-50%, 0, 0);
     }
@@ -126,6 +131,13 @@
 .sc-marquee-mask {
     mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+@media (max-width: 639px) {
+    .sc-reveal--fade-left,
+    .sc-reveal--fade-right {
+        transform: translate3d(0, var(--sc-reveal-distance, 28px), 0);
+    }
 }
 
 /* Respect accessibility reduced-motion preference */

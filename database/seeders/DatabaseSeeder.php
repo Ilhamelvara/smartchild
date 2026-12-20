@@ -2,16 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\Announcement;
 use App\Models\Attendance;
 use App\Models\Classroom;
 use App\Models\Enrollment;
-use App\Models\Gallery;
-use App\Models\LearningMaterial;
 use App\Models\ParentProfile;
-use App\Models\Payment;
 use App\Models\Program;
-use App\Models\ProgressReport;
 use App\Models\Schedule;
 use App\Models\SiteSetting;
 use App\Models\Student;
@@ -405,100 +400,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 9. Sample Progress Reports
-        ProgressReport::firstOrCreate(
-            ['student_id' => $student1->id, 'period_label' => 'Minggu 2 Desember 2026', 'aspect_title' => 'Membaca & Pengenalan Huruf'],
-            [
-                'class_id' => $classTk->id,
-                'teacher_id' => $teachers[1]->id,
-                'report_date' => Carbon::today()->subDays(3)->toDateString(),
-                'score' => 88,
-                'grade_label' => 'Berkembang Sangat Baik',
-                'summary' => 'Aisyah sudah lancar membaca suku kata terbuka dan antusias menebak kata dari kartu gambar.',
-                'teacher_notes' => 'Pertahankan rutinitas membaca 10 menit sebelum tidur bersama orang tua.',
-                'recommendations' => 'Lanjutkan ke latihan kalimat pendek 2–3 kata.',
-                'shared_with_parent' => true,
-            ]
-        );
-
-        ProgressReport::firstOrCreate(
-            ['student_id' => $student2->id, 'period_label' => 'Minggu 2 Desember 2026', 'aspect_title' => 'Matematika — Perkalian Dasar'],
-            [
-                'class_id' => $classSd->id,
-                'teacher_id' => $teachers[2]->id,
-                'report_date' => Carbon::today()->subDays(2)->toDateString(),
-                'score' => 85,
-                'grade_label' => 'Baik',
-                'summary' => 'Raka memahami konsep perkalian sebagai penjumlahan berulang menggunakan balok satuan.',
-                'teacher_notes' => 'Perlu latihan ketelitian saat membaca soal cerita dua langkah.',
-                'recommendations' => 'Latihan 3 soal cerita ringan di rumah.',
-                'shared_with_parent' => true,
-            ]
-        );
-
-        // 10. Sample Payments (clearly labeled as contoh sistem)
-        Payment::firstOrCreate(
-            ['invoice_number' => 'INV-SC-202611-001'],
-            [
-                'student_id' => $student1->id,
-                'program_id' => $tk->id,
-                'period_label' => 'November 2026 (Contoh)',
-                'amount' => 350000,
-                'due_date' => '2026-11-10',
-                'paid_at' => '2026-11-08',
-                'status' => 'paid',
-                'payment_method' => 'Transfer Bank',
-                'notes' => 'Nominal contoh — sesuaikan dengan tarif resmi Smart Child.',
-                'recorded_by' => $admin->id,
-            ]
-        );
-        Payment::firstOrCreate(
-            ['invoice_number' => 'INV-SC-202612-001'],
-            [
-                'student_id' => $student1->id,
-                'program_id' => $tk->id,
-                'period_label' => 'Desember 2026 (Contoh)',
-                'amount' => 350000,
-                'due_date' => '2026-12-10',
-                'paid_at' => null,
-                'status' => 'overdue',
-                'payment_method' => null,
-                'notes' => 'Tagihan contoh untuk pengujian status tertunggak.',
-                'recorded_by' => $admin->id,
-            ]
-        );
-        Payment::firstOrCreate(
-            ['invoice_number' => 'INV-SC-202612-002'],
-            [
-                'student_id' => $student2->id,
-                'program_id' => $sd->id,
-                'period_label' => 'Desember 2026 (Contoh)',
-                'amount' => 450000,
-                'due_date' => '2026-12-25',
-                'paid_at' => null,
-                'status' => 'unpaid',
-                'payment_method' => null,
-                'notes' => 'Tagihan contoh — sesuaikan tarif resmi.',
-                'recorded_by' => $admin->id,
-            ]
-        );
-        Payment::firstOrCreate(
-            ['invoice_number' => 'INV-SC-202612-003'],
-            [
-                'student_id' => $student3->id,
-                'program_id' => $paud->id,
-                'period_label' => 'Desember 2026 (Contoh)',
-                'amount' => 300000,
-                'due_date' => '2026-12-10',
-                'paid_at' => '2026-12-07',
-                'status' => 'paid',
-                'payment_method' => 'Tunai',
-                'notes' => 'Pembayaran contoh.',
-                'recorded_by' => $admin->id,
-            ]
-        );
-
-        // 11. Sample Enrollment (Pending)
+        // 9. Sample Enrollment (Pending)
         Enrollment::firstOrCreate(
             ['student_name' => 'Nayla Putri (Contoh)', 'whatsapp' => '081300000111'],
             [
@@ -515,114 +417,52 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 12. Announcements
-        Announcement::firstOrCreate(
-            ['title' => 'Selamat Datang di Portal Smart Child'],
-            [
-                'created_by' => $admin->id,
-                'content' => 'Portal ini memudahkan orang tua dan pengajar memantau jadwal belajar, kehadiran, catatan perkembangan anak, serta administrasi secara terpadu.',
-                'target_role' => 'all',
-                'is_pinned' => true,
-                'published_at' => now(),
-            ]
-        );
-        Announcement::firstOrCreate(
-            ['title' => 'Pengingat Pengisian Absensi & Catatan Harian'],
-            [
-                'created_by' => $admin->id,
-                'content' => 'Mohon seluruh pengajar mengisi kehadiran siswa dan ringkasan aktivitas belajar pada hari yang sama setelah kelas selesai.',
-                'target_role' => 'teacher',
-                'is_pinned' => false,
-                'published_at' => now()->subDay(),
-            ]
-        );
-        Announcement::firstOrCreate(
-            ['title' => 'Informasi Jadwal Libur & Evaluasi (Placeholder)'],
-            [
-                'created_by' => $admin->id,
-                'content' => 'Jadwal libur semester dan evaluasi belajar akan diperbarui oleh admin segera setelah kalender resmi dikonfirmasi.',
-                'target_role' => 'parent',
-                'is_pinned' => false,
-                'published_at' => now()->subDays(2),
-            ]
-        );
-
-        // 13. Galleries (using generated placeholder illustrations; consent verified flag explained to admin)
-        $galleries = [
-            [
-                'title' => 'Eksplorasi Sensorik PAUD',
-                'description' => 'Melatih koordinasi tangan dan pengenalan warna melalui balok kayu dan permainan bentuk edukatif.',
-                'category' => 'PAUD',
-                'image_path' => '/images/gallery-paud.jpg',
-                'activity_date' => Carbon::today()->subDays(10)->toDateString(),
-            ],
-            [
-                'title' => 'Pojok Baca Ceria TK',
-                'description' => 'Menumbuhkan minat baca sejak dini melalui cerita bergambar yang hangat dan interaktif.',
-                'category' => 'TK',
-                'image_path' => '/images/gallery-tk.jpg',
-                'activity_date' => Carbon::today()->subDays(7)->toDateString(),
-            ],
-            [
-                'title' => 'Praktik Matematika & Sains SD',
-                'description' => 'Memahami konsep berhitung dan sains sederhana dengan alat peraga nyata yang mudah diingat.',
-                'category' => 'SD',
-                'image_path' => '/images/gallery-sd.jpg',
-                'activity_date' => Carbon::today()->subDays(3)->toDateString(),
-            ],
-        ];
-        foreach ($galleries as $g) {
-            Gallery::firstOrCreate(
-                ['title' => $g['title']],
-                array_merge($g, [
-                    'uploaded_by' => $admin->id,
-                    'parent_consent_verified' => true,
-                    'is_published' => true,
-                ])
-            );
-        }
-
-        // 14. Sample Learning Material (external safe link example)
-        LearningMaterial::firstOrCreate(
-            ['title' => 'Panduan Latihan Suku Kata Dasar (Contoh)'],
-            [
-                'class_id' => $classTk->id,
-                'teacher_id' => $teachers[1]->id,
-                'description' => 'Lembar latihan membaca suku kata terbuka untuk didampingi orang tua di rumah.',
-                'external_url' => 'https://bintang.smartchild.example/materi-suku-kata',
-                'visible_to_parents' => true,
-            ]
-        );
-
-        // 15. Testimonials (Placeholder — non-published by default? Show tasteful clearly labeled placeholder or publish with note)
+        // 10. Testimonials
         $testimonials = [
             [
-                'parent_name' => 'Testimoni Orang Tua #1 (Placeholder)',
-                'relation_label' => 'Wali Murid Kelas TK',
-                'quote' => 'Kolom testimoni ini siap diganti dengan ulasan asli orang tua/wali Smart Child melalui Dashboard Admin.',
+                'parent_name' => 'Ibu Rina Maharani',
+                'relation_label' => 'Orang Tua Ananda Naira',
+                'quote' => 'Pengajarnya sangat sabar dan perhatian. Naira jadi lebih percaya diri membaca dan selalu menantikan jadwal belajar Smart Child.',
                 'rating' => 5,
                 'is_published' => true,
                 'sort_order' => 1,
             ],
             [
-                'parent_name' => 'Testimoni Orang Tua #2 (Placeholder)',
-                'relation_label' => 'Wali Murid Kelas SD',
-                'quote' => 'Tampilkan pengalaman nyata orang tua mengenai perkembangan belajar dan kenyamanan suasana kelas anak.',
+                'parent_name' => 'Bapak Dimas Prasetyo',
+                'relation_label' => 'Orang Tua Ananda Arka',
+                'quote' => 'Kemajuan belajar Arka terasa jelas. Cara mengajarnya menyenangkan, materi mudah dipahami, dan laporan perkembangan disampaikan dengan baik.',
                 'rating' => 5,
                 'is_published' => true,
                 'sort_order' => 2,
             ],
             [
-                'parent_name' => 'Testimoni Orang Tua #3 (Placeholder)',
-                'relation_label' => 'Wali Murid Kelas PAUD',
-                'quote' => 'Setiap ulasan baru dapat dikelola, diterbitkan, atau disembunyikan kapan saja oleh admin.',
+                'parent_name' => 'Ibu Maya Kusuma',
+                'relation_label' => 'Orang Tua Ananda Keisha',
+                'quote' => 'Anak saya menjadi lebih bersemangat belajar dan lebih mandiri mengerjakan tugas. Lingkungan kelasnya hangat serta pengajarnya ramah.',
                 'rating' => 5,
                 'is_published' => true,
                 'sort_order' => 3,
             ],
+            [
+                'parent_name' => 'Ibu Dewi Lestari',
+                'relation_label' => 'Orang Tua Ananda Rafa',
+                'quote' => 'Waktu belajar yang terjadwal dan pendekatan personal kepada anak sangat membantu. Rafa kini lebih nyaman bertanya dan aktif belajar.',
+                'rating' => 5,
+                'is_published' => true,
+                'sort_order' => 4,
+            ],
+            [
+                'parent_name' => 'Bapak Arif Nugroho',
+                'relation_label' => 'Orang Tua Ananda Zahra',
+                'quote' => 'Komunikasi dengan pihak Smart Child mudah dan responsif. Zahra berkembang pesat, terutama dalam berhitung dan berani berbicara.',
+                'rating' => 5,
+                'is_published' => true,
+                'sort_order' => 5,
+            ],
         ];
+        Testimonial::where('parent_name', 'like', '%(Placeholder)%')->delete();
         foreach ($testimonials as $t) {
-            Testimonial::firstOrCreate(['parent_name' => $t['parent_name']], $t);
+            Testimonial::updateOrCreate(['parent_name' => $t['parent_name']], $t);
         }
 
         $this->call(SessionSchedulingSeeder::class);

@@ -35,11 +35,10 @@ export default function PublicLayout({ children }) {
             <ScrollProgressBar />
             {/* Sticky Navbar — 5 Menu Utama + CTA Pendaftaran */}
             <header
-                className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-                    scrolled
-                        ? 'bg-white/95 backdrop-blur-md border-[#e6e0f0] shadow-soft'
-                        : 'bg-white/90 backdrop-blur-md border-[#f0ecf6]'
-                }`}
+                className={`sticky top-0 z-40 border-b transition-all duration-300 ${scrolled
+                    ? 'bg-white/95 backdrop-blur-md border-[#e6e0f0] shadow-soft'
+                    : 'bg-white/90 backdrop-blur-md border-[#f0ecf6]'
+                    }`}
             >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
                     <Link href={route('home')} className="flex items-center gap-2.5 shrink-0">
@@ -76,7 +75,7 @@ export default function PublicLayout({ children }) {
 
                     {/* CTA Action */}
                     <div className="flex items-center gap-2.5">
-                        <Link href={route('enroll')}>
+                        <Link href={route('enroll')} className="hidden sm:block">
                             <Button size="sm" className="rounded-xl px-4 font-semibold">
                                 Daftar Sekarang
                             </Button>
@@ -108,6 +107,15 @@ export default function PublicLayout({ children }) {
                                 {item.label}
                             </Link>
                         ))}
+                        <Link
+                            href={route('enroll')}
+                            onClick={() => setMobileOpen(false)}
+                            className="mt-2 block sm:hidden"
+                        >
+                            <Button size="sm" className="w-full rounded-xl">
+                            Daftar Sekarang
+                            </Button>
+                        </Link>
                     </div>
                 )}
             </header>
@@ -173,22 +181,23 @@ export default function PublicLayout({ children }) {
                         <ul className="space-y-2.5 text-xs text-white/70">
                             <li className="flex items-start gap-2.5">
                                 <MapPin className="h-4 w-4 text-[#00A8A2] shrink-0 mt-0.5" />
-                                <span>{site?.address}</span>
+                                <span className="min-w-0 break-words">{site?.address || 'Jl. Mindugading No.38, RT.3/RW.1, Mindu, Mindugading, Kec. Tarik, Kabupaten Sidoarjo, Jawa Timur 61265'}</span>
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <Clock className="h-4 w-4 text-[#F4C51C] shrink-0 mt-0.5" />
-                                <span>{site?.hours}</span>
+                                <span className="min-w-0 break-words">{site?.hours || 'Senin - Jumat, 16.00 – 20.00 WIB'}</span>
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <Phone className="h-4 w-4 text-[#F28C28] shrink-0 mt-0.5" />
-                                <span>{site?.whatsapp_display}</span>
+                                <span className="min-w-0 break-words">{site?.whatsapp_display || '(+62) 856-4533-6851'}</span>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div className="border-t border-white/10">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/50">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-2 text-center sm:text-left text-[11px] text-white/50">
                         <span>© {new Date().getFullYear()} {site?.name || 'Smart Child'}. Hak cipta dilindungi.</span>
+                        <span>Built by MilavuraTech</span>
                         <span>Bimbingan Belajar PAUD, TK & SD • Sesi Sore 16.00–20.00 WIB</span>
                     </div>
                 </div>

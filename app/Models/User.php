@@ -64,13 +64,4 @@ class User extends Authenticatable
         return $this->hasOne(ParentProfile::class);
     }
 
-    public function announcements(): HasMany
-    {
-        return $this->hasMany(Announcement::class, 'created_by');
-    }
-
-    public function galleries(): HasMany
-    {
-        return $this->hasMany(Gallery::class, 'uploaded_by');
-    }
 }

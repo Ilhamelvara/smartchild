@@ -85,19 +85,16 @@ class PublicController extends Controller
 
     public function enroll(Request $request): Response
     {
-        $defaultDate = $this->scheduling->nextOperationalDate();
-        $matrix = $this->scheduling->getDailyMatrix($defaultDate);
-        $matrix = $this->stripPrivateStudentData($matrix);
-
         return Inertia::render('Public/Enroll', [
             'programs' => Program::query()
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(['id', 'name', 'level', 'target_age', 'fee_label']),
             'selectedProgramId' => $request->integer('program') ?: null,
-            'operationalDays' => $this->scheduling->getOperationalDays(),
-            'defaultDate' => $defaultDate,
-            'initialMatrix' => $matrix,
+            'teachers' => Teacher::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->get(['id', 'full_name', 'role_title', 'specialization', 'bio', 'accent_color']),
         ]);
     }
 

@@ -24,13 +24,6 @@ export default function Programs({ programs = [] }) {
                         </p>
                     </ScrollReveal>
 
-                    <ScrollReveal variant="fade-up" immediate delay={100} className="mb-8 rounded-2xl bg-[#FEF8DC]/70 border border-[#F4C51C]/40 p-4 flex items-start gap-3 text-xs text-[#7a6100]">
-                        <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#F28C28]" />
-                        <span>
-                            Informasi biaya dan jadwal yang berlabel placeholder dapat dikonfirmasi langsung bersama tim admin Smart Child.
-                        </span>
-                    </ScrollReveal>
-
                     <div className="space-y-6">
                         {programs.map((program, idx) => {
                             const lvl = LEVEL_STYLES[program.level] || LEVEL_STYLES.PAUD;
@@ -107,8 +100,8 @@ export default function Programs({ programs = [] }) {
                                             </div>
                                         </div>
 
-                                        <div className="pt-3 border-t border-[#e8e4f0] flex items-center justify-between gap-3">
-                                            <div>
+                                        <div className="pt-3 border-t border-[#e8e4f0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div className="min-w-0">
                                                 <span className="block text-[10px] font-bold uppercase tracking-wider text-[#928e9e]">
                                                     Estimasi Biaya
                                                 </span>
@@ -117,7 +110,7 @@ export default function Programs({ programs = [] }) {
                                                 </span>
                                             </div>
                                             <Link href={route('enroll', { program: program.id })}>
-                                                <Button size="sm" className="rounded-xl">
+                                                <Button size="sm" className="w-full sm:w-auto rounded-xl">
                                                     Daftar Program
                                                 </Button>
                                             </Link>

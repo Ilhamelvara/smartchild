@@ -61,13 +61,4 @@ class Classroom extends Model
         return $this->hasMany(Attendance::class, 'class_id');
     }
 
-    public function progressReports(): HasMany
-    {
-        return $this->hasMany(ProgressReport::class, 'class_id');
-    }
-
-    public function learningMaterials(): HasMany
-    {
-        return $this->hasMany(LearningMaterial::class, 'class_id');
-    }
 }

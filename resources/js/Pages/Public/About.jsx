@@ -28,7 +28,7 @@ export default function About({ teachersCount = 5, programsCount = 3 }) {
                                 Kami percaya setiap anak memiliki kecepatan belajar yang unik. Oleh karena itu, setiap kelas dibatasi agar pengajar dapat memperhatikan perkembangan, kenyamanan, dan kebutuhan tiap siswa secara personal.
                             </p>
 
-                            <div className="grid grid-cols-3 gap-4 pt-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
                                 <div className="bg-white rounded-2xl border border-[#ece9f2] p-4 text-center shadow-soft">
                                     <div className="font-display font-black text-2xl text-[#00A8A2]">{programsCount}</div>
                                     <div className="text-[11px] text-[#777481]">Jenjang Program</div>
